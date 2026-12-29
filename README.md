@@ -1,88 +1,105 @@
-REDLINE — Dubai Traffic Intelligence
-DataVerse Competition Project | London South Bank University, Ajman
+# REDLINE — Dubai Traffic Intelligence
 
-REDLINE is a traffic intelligence web application designed to analyse and visualise historical traffic incident data in Dubai. It transforms raw CSV records into interactive maps, analytical charts, risk rankings and statistics, making traffic data easier to explore and understand.
-REDLINE is a historical data analysis prototype, not a live traffic-monitoring or accident-prediction system.
+Developed for the **DataVerse Competition**, representing **London South Bank University, Ajman**.
 
-The problem
-Large traffic datasets are difficult to interpret manually. Identifying areas with frequent reported incidents, comparing incident severity and understanding geographical and time-based patterns can be time-consuming.
+## Overview
 
-REDLINE brings these records together in a single interactive dashboard to support more informed road-safety investigations.
-Key features
-- Interactive map: Explore incident locations, geographical zones and severity-weighted risk scores.
-- Traffic analytics: Examine incident categories, severity distribution, hourly patterns and monthly trends.
-- Risk scoring: Calculate custom scores for roads or geographical zones based on incident severity.
-- Hotspot detection: Identify eligible locations with comparatively high scores.
-- CSV management: Import, view, add, delete and export incident records.
-- Interactive dashboard: Filter and explore the dataset through maps, charts and ranked tables.
-How it works
+REDLINE is a Java-based web application designed to analyse and visualise historical traffic incident data in Dubai.
+
+It transforms raw traffic records into meaningful insights through interactive maps, analytical charts, severity-weighted risk scores and automated hotspot identification.
+
+## Problem Statement
+
+Large traffic datasets can be difficult to interpret manually, making it challenging to identify frequent incident locations, compare incident severity and understand traffic patterns.
+
+REDLINE addresses these challenges by presenting traffic information through a centralised, interactive dashboard.
+
+## Key Features
+
+- Interactive traffic maps
+- Severity-weighted risk scoring
+- Automated hotspot identification
+- Incident severity and category analysis
+- Hourly and monthly traffic patterns
+- CSV import, management and export
+- Interactive dashboard and ranked risk tables
+
+## How It Works
+
 ```mermaid
 flowchart TD
-    A[Collect official data] --> B[Import CSV]
-    B --> C[Process and normalise records]
-    C --> D[Calculate risk scores]
-    D --> E[Identify hotspots]
-    E --> F[Visualise results]
+    A[Data Collection] --> B[CSV Import]
+    B --> C[Data Processing]
+    C --> D[Data Normalisation]
+    D --> E[Risk Calculation]
+    E --> F[Hotspot Identification]
+    F --> G[Data Visualisation]
 ```
-Risk-scoring methodology
-REDLINE uses a custom severity-weighted scoring formula:
 
-R = 3C + 2M + L
-Incident severity	Weight
-Critical (C)	3
-Medium (M)	2
-Low (L)	1
-Unclassified	0
-Records with unknown severity remain unclassified rather than receiving an invented severity.
+## Risk Scoring Methodology
 
-Incidents are grouped by road or available geographical location. Locations meeting the minimum record threshold are ranked by their scores, and the top 25% of eligible locations are flagged as potential hotspots. The dashboard version uses a minimum of three classified incidents per zone.
+REDLINE calculates risk scores using a custom severity-weighted formula:
 
-These scores reflect incident counts and severity within the selected dataset. They do not measure the probability of an accident or establish which road is objectively more dangerous.
-Technologies
-Original Java web application
-Technology	Purpose
-Java 17	Backend and data-processing logic
-Spring Boot 3.4.1	Web framework and REST APIs
-Maven	Build and dependency management
-HTML, CSS, JavaScript	Frontend and interactions
-Leaflet 1.9.4	Interactive maps
-OpenStreetMap / Esri World Imagery	Road and satellite map layers
-Chart.js 4.4.7	Charts and analytics
-CSV	Incident data import and export
-GitHub	Version control
-Docker	Application packaging
-Render	Cloud deployment
-Standalone demonstration
-A separate browser-based HTML, CSS and JavaScript demonstration was prepared for the competition. It embeds a historical data sample and performs its calculations in the browser, without requiring the Java backend.
-Dataset
-Source: Dubai Police traffic incident records, published through the Data.Dubai portal.
+**R = 3C + 2M + L**
 
-The importer is designed to process incident IDs, dates and times, incident categories, severity labels (when supplied), location information and geographical coordinates.
+| Severity | Weight |
+|---|---:|
+| Critical | 3 |
+| Medium | 2 |
+| Low | 1 |
+| Unclassified | 0 |
 
-The standalone demonstration includes a subset of 4,368 unique historical incident records from the supplied dataset, covering August 2018 to December 2026. This is not the entire official dataset, and the displayed statistics apply only to the selected sample.
+The application identifies potential hotspots by ranking eligible locations and highlighting the top 25% based on their calculated risk scores.
 
-The original Java project may require a downloaded CSV to be imported before displaying incident statistics. Records with missing coordinates can be included in analytics but may not appear on the map.
-Getting started
-Run the original Java application
-Requirements: Java 17 and Maven.
+## Technologies Used
 
-From the root directory of the original Spring Boot project (where its pom.xml is located), run:
-mvn spring-boot:run
-Open http://localhost:8080 unless the application is configured to use another port, then import a supported traffic incident CSV file.
-Run the standalone demo
-If you are using the standalone hosting version, open index.html in a modern web browser or upload it to a static web host. The embedded historical sample and core analytics work without the Java server. Online street-map tiles require an internet connection.
-Limitations and future improvements
-The current scoring model does not account for traffic volume, road length, distance travelled or reporting bias. Its results are intended to highlight areas for further investigation.
+| Technology | Purpose |
+|---|---|
+| Java 17 | Backend development |
+| Spring Boot | Application framework |
+| Maven | Dependency management |
+| HTML, CSS, JavaScript | Frontend development |
+| Leaflet | Interactive mapping |
+| OpenStreetMap | Geographical data |
+| Esri World Imagery | Satellite mapping |
+| Chart.js | Data visualisation |
+| CSV | Data storage and exchange |
+| GitHub | Version control |
+| Docker | Application packaging |
+| Render | Cloud deployment |
 
-Potential improvements include:
-- Integrating verified traffic datasets from other UAE emirates.
-- Introducing a persistent database and secure authentication.
-- Incorporating traffic-volume and road-segment information.
-- Integrating verified live traffic feeds when suitable data is available.
-- Evaluating statistical and machine-learning approaches.
-Collaborators
-Developed as a team project for the DataVerse Competition, representing London South Bank University, Ajman.
+## Dataset
+
+The project uses historical traffic incident data published by Dubai Police through the Data.Dubai portal.
+
+**Data source:** [Data.Dubai](https://data.dubai/en/l/469979)
+
+The standalone prototype contains a sample of 4,368 unique historical incident records.
+
+REDLINE is designed for historical traffic analysis, not live traffic monitoring or accident prediction.
+
+## Future Enhancements
+
+- Integration of verified live traffic feeds
+- Database integration
+- Secure authentication and access control
+- Expansion to other UAE emirates
+- Traffic-volume-based risk analysis
+- Advanced statistical and machine-learning methods
+
+## Collaborators
+
 - Mohammed Yusha
 - Waleed
 - Farhan
 - Dakshin
+
+## Conclusion
+
+REDLINE demonstrates how software development, data analytics and geographical visualisation can support data-driven road-safety analysis and smarter urban planning.
+
+---
+
+**REDLINE — Dubai Traffic Intelligence**
+
+DataVerse Competition | 2026
