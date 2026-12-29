@@ -38,35 +38,11 @@ flowchart TD
 
 ## Risk Scoring Methodology
 
-REDLINE calculates risk scores using a custom severity-weighted formula:
+REDLINE uses a custom severity-weighted formula to calculate risk scores based on historical traffic incidents.
 
 **R = 3C + 2M + L**
 
-| Severity | Weight |
-|---|---:|
-| Critical | 3 |
-| Medium | 2 |
-| Low | 1 |
-| Unclassified | 0 |
-
-The application identifies potential hotspots by ranking eligible locations and highlighting the top 25% based on their calculated risk scores.
-
-## Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| Java 17 | Backend development |
-| Spring Boot | Application framework |
-| Maven | Dependency management |
-| HTML, CSS, JavaScript | Frontend development |
-| Leaflet | Interactive mapping |
-| OpenStreetMap | Geographical data |
-| Esri World Imagery | Satellite mapping |
-| Chart.js | Data visualisation |
-| CSV | Data storage and exchange |
-| GitHub | Version control |
-| Docker | Application packaging |
-| Render | Cloud deployment |
+The application ranks eligible locations according to their calculated risk scores and identifies potential traffic hotspots for further investigation.
 
 ## Dataset
 
